@@ -2,8 +2,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../constants.dart';
-import 'newsfeed_screen.dart';
 import '../widgets/custom_text.dart';
+import 'newsfeed_screen.dart';
+import 'notification_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -16,6 +17,20 @@ class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
 
   final PageController _pageController = PageController();
+
+  final List<String> _titles = [
+    'VibeSpace',
+    'Notifications',
+    'Friends',
+    'Profile',
+  ];
+
+  final List<Widget> _pages = const [
+    NewsFeedScreen(),
+    NotificationScreen(),
+    Center(child: Icon(Icons.people, size: 80)),
+    Center(child: Icon(Icons.person, size: 80)),
+  ];
 
   @override
   void dispose() {
@@ -30,7 +45,7 @@ class _HomeScreenState extends State<HomeScreen> {
         shadowColor: FB_TEXT_COLOR_WHITE,
         elevation: 2,
         title: CustomText(
-          text: 'facebook',
+          text: _titles[_selectedIndex],
           fontSize: 25.sp,
           color: FB_PRIMARY,
           fontWeight: FontWeight.bold,
@@ -39,10 +54,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
       body: PageView(
         controller: _pageController,
-        children: const [
-          NewsFeedScreen(),
-          Center(child: Icon(Icons.notifications, size: 50)),
-        ],
+        children: _pages,
         onPageChanged: (page) {
           setState(() {
             _selectedIndex = page;
@@ -51,6 +63,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
 
       bottomNavigationBar: BottomNavigationBar(
+        type: BottomNavigationBarType.fixed,
         showSelectedLabels: false,
         showUnselectedLabels: false,
         onTap: _onTappedBar,
@@ -60,6 +73,8 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: Icon(Icons.notifications),
             label: 'Notifications',
           ),
+          BottomNavigationBarItem(icon: Icon(Icons.people), label: 'Friends'),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
         selectedItemColor: FB_PRIMARY,
         currentIndex: _selectedIndex,
